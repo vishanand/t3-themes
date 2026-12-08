@@ -34,15 +34,15 @@ If you installed Vista Glass previously, install Slate Reflection as a new theme
 
 ## Aero Aurora
 
-A more vivid take on Windows Vista Aero. Blue-green light ribbons show through the gaps in the workspace, with double-edged blue glass, pearl command bars, a piano-black sidebar footer and glossy blue selection states. The dark appearance swaps the pearl surfaces for smoky blue.
+The working panes and glossy toolbars of Vista-era Windows Live meet Office 2007’s blue command strips and amber highlights. Light mode pairs a blue-gray workspace with white conversation panels and a ruled thread list. Dark mode keeps the same layout in graphite and steel blue. [Windows Live Messenger](https://en.wikipedia.org/wiki/File:Windows-Live-Messenger-80-236x300.png) · [Windows Live Writer](https://en.wikipedia.org/wiki/File:WLWriter.jpg) · [Office 2007 command ribbon](https://en.wikipedia.org/wiki/File:Office2007ribbon.png)
 
 **Download** · [Aero Aurora JSON](themes/aero-aurora.json?raw=1)
 
-### Pearl glass
+### Office blue
 
 ![Aero Aurora light in the T3 Code demo](screenshots/aero-aurora-light.png)
 
-### Smoked glass
+### Graphite blue
 
 ![Aero Aurora dark in the T3 Code demo](screenshots/aero-aurora-dark.png)
 
