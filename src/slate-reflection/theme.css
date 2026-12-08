@@ -1,5 +1,5 @@
-/* Vista-era silver, phosphor blue and smoked glass, using original gradient artwork. */
-:root[data-theme-id="vista-glass"] {
+/* Silver, phosphor blue and smoked glass, using original gradient artwork. */
+:root[data-theme-id="slate-reflection"] {
   --vg-wall: linear-gradient(122deg, #e9f4fd 4%, #e5f0f8 43%, #bfdaed 84%, #85b9db);
   --vg-reflection: linear-gradient(145deg, transparent 57%, #f5feffb3 57.2%, #ffffff20 61%, transparent 72%),
     linear-gradient(151deg, transparent 71%, #75b8e540 71.2%, #d6f1fb80 78%, transparent 88%);
@@ -19,7 +19,7 @@
   --vg-send-color: #123a5a;
 }
 
-:root.dark[data-theme-id="vista-glass"] {
+:root.dark[data-theme-id="slate-reflection"] {
   --vg-wall: radial-gradient(ellipse at 88% 77%, #1d5483, transparent 63%),
     linear-gradient(128deg, #121c29 10%, #142b41 57%, #103355);
   --vg-reflection: linear-gradient(145deg, transparent 57%, #6ebaff62 57.2%, #2875ac26 61%, transparent 72%),
@@ -40,7 +40,7 @@
   --vg-send-color: #f1f9ff;
 }
 
-:root[data-theme-id="vista-glass"] {
+:root[data-theme-id="slate-reflection"] {
   font-family: "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
   --font-sans: "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
 
@@ -159,7 +159,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-theme-id="vista-glass"] :is([data-chat-header], [data-slot="composer-host"]) button {
+  :root[data-theme-id="slate-reflection"] :is([data-chat-header], [data-slot="composer-host"]) button {
     transition: none;
     scale: none;
   }

@@ -1,6 +1,6 @@
 # T3 Themes
 
-Expressive, nostalgic interface design for modern AI coding tools. This independent, unofficial collection explores two paths through the glossy desktop era, with light and dark appearances for each theme.
+Expressive, nostalgic interface design for modern AI coding tools. This independent, unofficial collection explores three paths through the glossy desktop era, with light and dark appearances for each theme.
 
 ## Frutiger Horizon
 
@@ -16,25 +16,47 @@ A speculative Frutiger Aero interface for an ocean observatory. Sunlit pearl pan
 
 ![Frutiger Horizon dark in T3 Code, with sea-green highlights over deep blue water](screenshots/frutiger-horizon-dark.png)
 
-## Vista Glass
+## Slate Reflection
 
-An interpretation of 2006–2009 Aero, including Explorer’s cool silver toolbars and the darker glass of the Vista taskbar and Windows Media Player 11. Hard gloss breaks, fine inner bevels and diagonal reflections frame the workspace. It uses locally available fonts, with Segoe UI first in the stack.
+The original **Vista Glass** design, renamed. Cool silver, graphite, small bevels and diagonal reflections give the workspace a restrained metallic finish.
 
-**Download** · [Vista Glass JSON](themes/vista-glass.json?raw=1)
+**Download** · [Slate Reflection JSON](themes/slate-reflection.json?raw=1)
 
 ### Silver
 
-![Vista Glass light in T3 Code, with beveled silver-and-blue surfaces](screenshots/vista-glass-light.png)
+![Slate Reflection light with beveled silver-and-blue surfaces](screenshots/slate-reflection-light.png)
+
+### Graphite
+
+![Slate Reflection dark with graphite and blue beveled surfaces](screenshots/slate-reflection-dark.png)
+
+If you installed Vista Glass previously, install Slate Reflection as a new theme and select it. Keep or remove the older installation as you prefer.
+
+## Aero Aurora
+
+A more vivid take on Windows Vista Aero. Blue-green light ribbons show through the gaps in the workspace, with double-edged blue glass, pearl command bars, a piano-black sidebar footer and glossy blue selection states. The dark appearance swaps the pearl surfaces for smoky blue.
+
+**Download** · [Aero Aurora JSON](themes/aero-aurora.json?raw=1)
+
+### Pearl glass
+
+![Aero Aurora light in the T3 Code demo](screenshots/aero-aurora-light.png)
 
 ### Smoked glass
 
-![Vista Glass dark in T3 Code, with graphite and blue beveled surfaces](screenshots/vista-glass-dark.png)
+![Aero Aurora dark in the T3 Code demo](screenshots/aero-aurora-dark.png)
 
 ## Install in T3 Code
 
-Use a web or desktop build that supports theme custom CSS. In current T3 Code, open **Settings → Appearance → Create theme** and use the import action to import the JSON. Some versions put the import action under **Settings → Themes**. Choose the theme's light or dark preview and set the appearance to Light, Dark or System. Vista Glass is complete with the JSON alone.
+Use a web or desktop build that supports theme custom CSS. In current T3 Code, open **Settings → Appearance → Create theme** and use the import action to import the JSON. Some versions put the import action under **Settings → Themes**. Choose the theme's light or dark preview and set the appearance to Light, Dark or System. Slate Reflection and Aero Aurora are each complete with the JSON alone.
 
 For Frutiger Horizon’s illustrated background, save **both** matching files in `~/.t3/userdata/themes/` on the T3 Code server, or `themes/` under its custom state directory. Keep both filenames intact. Select the published theme in **Settings → Appearance**, or use `t3 theme set frutiger-horizon` on that server. The standalone JSON import uses the built-in gradient fallback. Hosted `app.t3.codes` and remote connections do not apply server-published environment themes. [T3 Code appearance documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/appearance.md)
+
+### Native window decorations on KDE
+
+T3 Code desktop currently asks Electron to hide the Linux window title bar and draw its own window controls through Window Controls Overlay. Theme CSS only styles the app's web content, so it cannot switch those controls to KDE's window decoration. [T3 Code desktop window source](https://github.com/pingdotgg/t3code/blob/2e964169227b07126050cf7525df03bef6c30e42/apps/desktop/src/window/DesktopWindow.ts#L336-L357)
+
+For KDE's title bar and buttons, run `t3` and use the web client in a normal browser window configured to use system title bars and borders. Getting KDE decorations in the Electron app itself would require a native-frame option in T3 Code or a custom desktop build. [T3 Code CLI documentation](https://github.com/pingdotgg/t3code/blob/main/docs/user/cli.md)
 
 ## Develop and validate
 

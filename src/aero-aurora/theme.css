@@ -1,0 +1,196 @@
+/* Aero Aurora uses static light ribbons, hard gloss breaks and double bevels. */
+:root[data-theme-id="aero-aurora"] {
+  --aa-sky: radial-gradient(ellipse at 90% 9%, #e5fbff 0%, #91d9f6 14%, transparent 42%),
+    radial-gradient(ellipse at 83% 93%, #a7f484 0%, #38bfb4 16%, transparent 46%),
+    linear-gradient(142deg, #0b2255, #277bbc 45%, #0b4385 78%, #112c5c);
+  --aa-ribbons: radial-gradient(ellipse 120% 100% at 6% 2%, transparent 69%, #bcf4ff82 69.7%, #75d4ff38 72%, transparent 81%),
+    radial-gradient(ellipse 114% 155% at 8% 115%, transparent 59%, #cafa9866 60%, #2ecbaf50 64%, #2d8dd240 73%, transparent 82%);
+  --aa-frame: linear-gradient(138deg, #163657f0 1%, #244e7be8 29%, #214768f5 70%, #14394df5);
+  --aa-command: linear-gradient(#ffffff 0%, #f0f8ff 46%, #d9ebf7 49%, #bfdced 52%, #e5f4fd 100%);
+  --aa-task: linear-gradient(#4d6274, #2b3f50 44%, #172b3b 48%, #0c1928 51%, #223d58);
+  --aa-document: linear-gradient(175deg, #ffffff, #f8fcff 70%, #e9f4ff);
+  --aa-note: linear-gradient(180deg, #f7fcff, #e4f4ff 49%, #cbe6fa 51%, #e2f3ff);
+  --aa-control: linear-gradient(#fff, #f0f6fa 47%, #dce9f2 49%, #f0f7fc);
+  --aa-hot: linear-gradient(#fbffff, #e3f8ff 44%, #acdff9 48%, #d9f5ff);
+  --aa-down: linear-gradient(#9fcce8, #b3dff5 52%, #d2edfd);
+  --aa-selected: linear-gradient(#477caa, #36668e 44%, #2b567b 49%, #356a88);
+  --aa-send: linear-gradient(#e6fcff, #b8e7fb 44%, #7ac9f0 49%, #c2f1ff);
+  --aa-send-ink: #123751;
+  --aa-line: #739cbb;
+  --aa-edge: #153952;
+  --aa-white: #fffefae0;
+  --aa-shade: #09254469;
+  --aa-ring: #075b98;
+  --aa-note-text: #12314b;
+}
+
+:root.dark[data-theme-id="aero-aurora"] {
+  --aa-sky: radial-gradient(ellipse at 86% 18%, #226992 0%, #103e75 31%, transparent 55%),
+    radial-gradient(ellipse at 91% 91%, #199982 0%, #145974 17%, transparent 51%),
+    linear-gradient(144deg, #050f25, #0d2855 50%, #153b67 81%, #0a1b3b);
+  --aa-ribbons: radial-gradient(ellipse 120% 100% at 6% 2%, transparent 69%, #78d3ff80 69.7%, #298fb04d 72%, transparent 81%),
+    radial-gradient(ellipse 114% 155% at 8% 115%, transparent 59%, #a3f88460 60%, #2ba4a643 65%, #2965b040 73%, transparent 82%);
+  --aa-frame: linear-gradient(138deg, #345678f2 0%, #1c3958f2 27%, #11243af2 63%, #142f4df2);
+  --aa-command: linear-gradient(#4e657f, #334b66 44%, #182d46 51%, #294461);
+  --aa-task: linear-gradient(#465663, #293949 44%, #101c29 48%, #090e18 52%, #1d334a);
+  --aa-document: linear-gradient(175deg, #243a51, #1a2d40 68%, #172b40);
+  --aa-note: linear-gradient(#395b7d, #305375 47%, #264567 50%, #2b4d6c);
+  --aa-control: linear-gradient(#56718b, #3c5671 47%, #2a435e 49%, #3a5873);
+  --aa-hot: linear-gradient(#577f9d, #48718f 44%, #305c7a 48%, #416e88);
+  --aa-down: linear-gradient(#233d60, #2d5372 52%, #4a7492);
+  --aa-selected: linear-gradient(#4978a4, #3a668a 44%, #295674 49%, #356985);
+  --aa-send: linear-gradient(#ceeefe, #a3dafa 44%, #7ac2ef 49%, #c1e7ff);
+  --aa-line: #547a9c;
+  --aa-edge: #071b32;
+  --aa-white: #caefff63;
+  --aa-shade: #020b1ac7;
+  --aa-ring: #9edfff;
+  --aa-note-text: #eff8ff;
+}
+
+:root[data-theme-id="aero-aurora"] {
+  --font-sans: "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
+  font-family: var(--font-sans);
+
+  & [data-workspace-area="conversation"] {
+    background: var(--aa-ribbons), var(--aa-sky);
+    box-shadow: inset 0 0 0 1px var(--aa-edge), inset 0 0 0 2px var(--aa-white);
+  }
+
+  & [data-sidebar="sidebar"] {
+    /* Some thread rows use general foreground tokens even inside the rail. */
+    --foreground: var(--app-theme-sidebar-foreground);
+    --muted-foreground: var(--app-theme-sidebar-muted-foreground);
+    --contrast-foreground: var(--contrast-sidebar-foreground);
+    --contrast-muted-foreground: var(--contrast-sidebar-muted-foreground);
+    --color-foreground: var(--contrast-foreground);
+    --color-muted-foreground: var(--contrast-muted-foreground);
+    --contrast-secondary-label: var(--contrast-sidebar-muted-foreground);
+    --contrast-icon-muted: var(--contrast-sidebar-muted-foreground);
+    --color-secondary-label: var(--contrast-secondary-label);
+    --color-icon-muted: var(--contrast-icon-muted);
+    --ring: #c4efff;
+    color: var(--foreground);
+    background:
+      linear-gradient(127deg, #b6e6ff25 0%, transparent 29%, #80d5f327 55%, transparent 56%),
+      var(--aa-frame);
+    box-shadow: inset -1px 0 var(--aa-edge), inset -2px 0 var(--aa-white),
+      inset 0 1px var(--aa-white);
+  }
+
+  & [data-chat-header] {
+    background: var(--aa-command);
+    box-shadow: inset 0 1px var(--aa-white), 0 1px var(--aa-edge), 0 2px var(--aa-white),
+      0 3px 8px var(--aa-shade);
+  }
+
+  & [data-sidebar="header"] {
+    background: linear-gradient(#d9f0ff35, #c3deff10 48%, #091d405e 51%, transparent);
+    box-shadow: inset 0 1px var(--aa-white), inset 0 -1px #122e4eaa;
+  }
+
+  & [data-sidebar="footer"] {
+    background: var(--aa-task);
+    color: #e7f3ff;
+    --sidebar-muted-foreground: #d9edff;
+    box-shadow: inset 0 1px var(--aa-white), 0 -1px var(--aa-edge);
+  }
+
+  & [data-sidebar-row] { border-radius: 5px; }
+
+  & [data-sidebar-row]:hover,
+  & [data-sidebar-row]:is([aria-current="page"], [aria-selected="true"]) {
+    background: var(--aa-selected);
+    box-shadow: inset 0 0 0 1px #102b46, inset 0 0 0 2px #a6dcff70;
+  }
+
+  & [data-sidebar-row][aria-current="page"] {
+    box-shadow: inset 0 0 0 1px #a3e2ff, inset 0 0 0 2px #215d91,
+      inset 0 3px #d5f4ff68, 0 1px 5px #061b36a0;
+  }
+
+  & [data-sidebar-row]:focus-visible {
+    outline: 2px solid #c4efff;
+    outline-offset: -2px;
+  }
+
+  & :is([data-message-role="assistant"] > :first-child, [data-thread-details-card],
+      [data-slot="composer-host"]) {
+    border-radius: 6px;
+    background: var(--aa-document);
+    box-shadow: inset 0 0 0 1px var(--aa-edge), inset 0 0 0 2px var(--aa-white),
+      0 3px 9px var(--aa-shade);
+  }
+
+  & [data-message-role="assistant"] > :first-child {
+    padding: 8px clamp(10px, 1.5vw, 16px);
+  }
+
+  & [data-message-role="user"] .bg-message.text-message-foreground {
+    border-radius: 7px;
+    background: var(--aa-note);
+    color: var(--aa-note-text);
+    box-shadow: inset 0 0 0 1px var(--aa-edge), inset 0 0 0 2px var(--aa-white),
+      0 2px 6px var(--aa-shade);
+  }
+
+  & [data-slot="composer-shell"] {
+    --glass-blur: 0px;
+    --chat-composer-outline: var(--aa-line);
+  }
+
+  & [data-slot="composer-host"] {
+    background: var(--aa-command);
+  }
+
+  & [data-slot="composer-host"]:focus-within {
+    outline: 2px solid var(--aa-ring);
+    outline-offset: 1px;
+  }
+
+  & :is([data-chat-header], [data-slot="composer-host"])
+    :is(button[data-slot="button"], button[data-slot="toggle"], button[aria-haspopup]:not(:has([data-thread-title-chevron]))):enabled:not([aria-disabled="true"]) {
+    border-radius: 4px;
+    background: var(--aa-control);
+    box-shadow: inset 0 0 0 1px var(--aa-line), inset 0 0 0 2px var(--aa-white);
+  }
+
+  & :is([data-chat-header], [data-slot="composer-host"])
+    :is(button[data-slot="button"], button[data-slot="toggle"], button[aria-haspopup]:not(:has([data-thread-title-chevron]))):enabled:not([aria-disabled="true"]):is(:hover, [aria-pressed="true"]) {
+    background: var(--aa-hot);
+  }
+
+  & :is([data-chat-header], [data-slot="composer-host"])
+    :is(button[data-slot="button"], button[data-slot="toggle"], button[aria-haspopup]):enabled:active {
+    background: var(--aa-down);
+  }
+
+  & [data-slot="composer-host"] button.bg-message-action:enabled {
+    background: var(--aa-send);
+    border-radius: 5px;
+    color: var(--aa-send-ink);
+    box-shadow: inset 0 0 0 1px #2a638c, inset 0 0 0 2px #e4faffc9;
+  }
+
+  & [data-slot="composer-host"] button.bg-message-action:enabled:hover {
+    filter: brightness(1.08);
+  }
+
+  & :is([data-slot="menu-popup"], [data-slot="select-popup"], [data-slot="popover-popup"],
+      [data-slot="dialog-popup"], [data-slot="tooltip-popup"]) {
+    box-shadow: inset 0 0 0 1px var(--aa-line), inset 0 0 0 2px var(--aa-white),
+      0 4px 12px var(--aa-shade);
+  }
+
+  & :is(button, input, textarea):focus-visible {
+    outline: 2px solid var(--aa-ring);
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-id="aero-aurora"] :is([data-chat-header], [data-slot="composer-host"]) button {
+    scale: none;
+    transition: none;
+  }
+}

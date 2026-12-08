@@ -1,8 +1,8 @@
 {
-  "name": "Vista Glass",
+  "name": "Slate Reflection",
   "appearance": "light",
   "author": "vishanand",
-  "description": "Silver toolbars, stepped Aero gloss and smoky blue frames inspired by desktop software from 2006\u20132009.",
+  "description": "A cool silver and graphite workspace with blue bevels and long diagonal reflections.",
   "colors": {
     "canvas": "#e8eff6",
     "chrome": "#8fb3cd",
