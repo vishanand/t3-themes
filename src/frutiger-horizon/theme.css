@@ -1,0 +1,160 @@
+/* Horizon: pearl interiors over an illustrated waterline. */
+:root[data-theme-id="frutiger-horizon"] {
+  --fh-film: linear-gradient(110deg, #f3ffff52, #f0fbff5c 48%, #d6f7ff20);
+  --fh-sea: linear-gradient(152deg, #d9f7ff 20%, #93daf9 71%, #bde994);
+  --fh-rail: radial-gradient(140% 64% at 0% 100%, #c4ef9bae, transparent 80%),
+    linear-gradient(164deg, #f4fdff, #c4edf9 57%, #a5dee9);
+  --fh-bar: linear-gradient(180deg, #f7ffff, #daf5fc 48%, #bde8f5 53%, #e0f6fc);
+  --fh-pearl: linear-gradient(124deg, #fbfffff5, #eefaffed 67%, #d9f4f8ee);
+  --fh-user: linear-gradient(155deg, #f4ffff, #d8f7ff 43%, #c3eefe 76%, #d6f6fa);
+  --fh-composer: radial-gradient(90% 130% at 8% 130%, #d2f6b7aa, transparent 72%),
+    linear-gradient(160deg, #fffffffa, #e5fafff5 57%, #bae8faf5);
+  --fh-gel: linear-gradient(180deg, #f9ffff, #d6fbfe 45%, #b1e9f2 51%, #defaff);
+  --fh-live: linear-gradient(180deg, #faffee, #e4fbc9 42%, #b4e58c 50%, #deffd2);
+  --fh-send: radial-gradient(ellipse at 38% 0, #ffffffc9, transparent 55%),
+    linear-gradient(180deg, #d8faaa, #83ce60 50%, #67bc67 51%, #b5ed9e);
+  --fh-send-ink: #133b28;
+  --fh-edge: #74aebf;
+  --fh-lip: #ffffffd9;
+  --fh-shadow: #13547227;
+  --fh-seam: #3599bc;
+}
+
+:root.dark[data-theme-id="frutiger-horizon"] {
+  --fh-film: linear-gradient(120deg, #02101ded, #03182fc9 48%, #023b53ab 73%, #0b413a99);
+  --fh-sea: linear-gradient(155deg, #081926, #164557 70%, #21534b);
+  --fh-rail: radial-gradient(140% 60% at 0% 100%, #15594e, transparent 75%),
+    linear-gradient(164deg, #1c485e, #0d273c 51%, #102e40);
+  --fh-bar: linear-gradient(180deg, #29546b, #183e53 48%, #102d41 53%, #16394d);
+  --fh-pearl: linear-gradient(127deg, #15394bf5, #102b3cf2 69%, #153d46ed);
+  --fh-user: linear-gradient(155deg, #2b5369, #20475d 43%, #18394f 78%, #1b4852);
+  --fh-composer: radial-gradient(90% 130% at 8% 130%, #26725e90, transparent 75%),
+    linear-gradient(160deg, #244c62fa, #123044fa 58%, #174153fa);
+  --fh-gel: linear-gradient(180deg, #315e74, #224859 46%, #153347 52%, #285265);
+  --fh-live: linear-gradient(180deg, #366c66, #285b57 44%, #1d4a4d 51%, #2b6c63);
+  --fh-send: radial-gradient(ellipse at 38% 0, #efffd2, transparent 57%),
+    linear-gradient(180deg, #a4e797, #62be89 49%, #52b581 50%, #a7ead1);
+  --fh-edge: #44768b;
+  --fh-lip: #b0f5ff52;
+  --fh-shadow: #000a13a0;
+  --fh-seam: #70d9cb;
+}
+
+:root[data-theme-id="frutiger-horizon"] {
+  & [data-workspace-area="conversation"] {
+    background: var(--fh-film) center / cover,
+      var(--theme-background-image, var(--fh-sea)) center / cover no-repeat,
+      var(--fh-sea);
+  }
+
+  & [data-sidebar="sidebar"] {
+    background: var(--fh-rail);
+    box-shadow: inset -1px 0 var(--fh-edge), inset -2px 0 var(--fh-lip);
+  }
+
+  & :is([data-chat-header], [data-sidebar="header"], [data-sidebar="footer"]) {
+    background: var(--fh-bar);
+    box-shadow: inset 0 1px var(--fh-lip), 0 1px var(--fh-edge);
+  }
+
+  & [data-sidebar="footer"] {
+    box-shadow: inset 0 1px var(--fh-edge), inset 0 2px var(--fh-lip);
+  }
+
+  & [data-sidebar-row]:hover,
+  & [data-sidebar-row]:is([aria-current="page"], [aria-selected="true"]) {
+    border-radius: 11px;
+    background: var(--fh-gel);
+    box-shadow: inset 0 0 0 1px var(--fh-edge), inset 0 2px var(--fh-lip);
+  }
+
+  & [data-sidebar-row][aria-current="page"] {
+    background: var(--fh-live);
+    box-shadow: inset 0 0 0 1px var(--fh-edge), inset 0 2px var(--fh-lip),
+      0 2px 5px var(--fh-shadow);
+  }
+
+  & [data-message-role="assistant"] > :first-child {
+    padding: 8px clamp(9px, 1.5vw, 16px);
+    border-inline-start: 3px solid var(--fh-seam);
+    border-radius: 5px 19px 19px 8px;
+    background: var(--fh-pearl);
+    box-shadow: inset 0 1px var(--fh-lip), 0 3px 12px var(--fh-shadow);
+  }
+
+  & [data-message-role="user"] .bg-message.text-message-foreground {
+    border-radius: 18px 18px 5px 18px;
+    background: var(--fh-user);
+    box-shadow: inset 0 0 0 1px var(--fh-edge), inset 0 2px var(--fh-lip),
+      0 3px 9px var(--fh-shadow);
+  }
+
+  & [data-slot="composer-host"] {
+    background: var(--fh-composer);
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px var(--fh-edge), inset 0 2px var(--fh-lip),
+      0 7px 20px var(--fh-shadow);
+  }
+
+  & [data-thread-details-card] {
+    background: var(--fh-pearl);
+    box-shadow: inset 0 0 0 1px var(--fh-edge), inset 0 2px var(--fh-lip),
+      0 3px 12px var(--fh-shadow);
+  }
+
+  & [data-thread-terminal-drawer] {
+    border-color: var(--fh-edge);
+    box-shadow: 0 -2px 10px var(--fh-shadow);
+  }
+
+  & [data-slot="composer-shell"] {
+    --glass-blur: 0px;
+    --chat-composer-outline: var(--fh-edge);
+  }
+
+  & [data-slot="composer-host"]:focus-within {
+    box-shadow: inset 0 0 0 1px var(--fh-seam), inset 0 2px var(--fh-lip),
+      0 0 0 2px color-mix(in srgb, var(--fh-seam), transparent 68%),
+      0 7px 20px var(--fh-shadow);
+  }
+
+  & :is([data-chat-header], [data-slot="composer-host"], [data-sidebar="header"])
+    :is(button[data-slot="button"], button[data-slot="sidebar-trigger"], button[aria-haspopup]):not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--fh-gel);
+    box-shadow: inset 0 0 0 1px var(--fh-edge), inset 0 2px var(--fh-lip);
+  }
+
+  & [data-slot="composer-host"] button.bg-message-action:enabled {
+    color: var(--fh-send-ink);
+    background: var(--fh-send);
+    box-shadow: inset 0 0 0 1px #287755, inset 0 2px #f8fff1b8, 0 2px 5px var(--fh-shadow);
+  }
+
+  & [data-slot="composer-host"] button.bg-message-action:enabled:hover {
+    filter: brightness(1.08);
+  }
+
+  & :is([data-chat-header], [data-slot="composer-host"]) button:enabled:active {
+    box-shadow: inset 0 2px 5px var(--fh-shadow);
+  }
+
+  & :is([data-slot="menu-popup"], [data-slot="popover-popup"], [data-slot="select-popup"],
+      [data-slot="dialog-popup"], [data-slot="alert-dialog-popup"], [data-slot="tooltip-popup"]) {
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--fh-lip), transparent 84%), transparent 35px);
+    box-shadow: inset 0 0 0 1px var(--fh-edge), inset 0 2px var(--fh-lip),
+      0 8px 22px var(--fh-shadow);
+  }
+
+  & :is(button, [role="button"], [role="menuitem"], input, textarea):focus-visible {
+    outline: 2px solid var(--app-theme-focus);
+    outline-offset: -2px;
+  }
+}
+
+/* The theme introduces no animations. Suppress the host's button scale on reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-id="frutiger-horizon"] :is([data-chat-header], [data-slot="composer-host"]) button {
+    transition: none;
+    scale: none;
+  }
+}

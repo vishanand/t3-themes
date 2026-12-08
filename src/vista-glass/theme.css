@@ -1,0 +1,166 @@
+/* Vista-era silver, phosphor blue and smoked glass, using original gradient artwork. */
+:root[data-theme-id="vista-glass"] {
+  --vg-wall: linear-gradient(122deg, #e9f4fd 4%, #e5f0f8 43%, #bfdaed 84%, #85b9db);
+  --vg-reflection: linear-gradient(145deg, transparent 57%, #f5feffb3 57.2%, #ffffff20 61%, transparent 72%),
+    linear-gradient(151deg, transparent 71%, #75b8e540 71.2%, #d6f1fb80 78%, transparent 88%);
+  --vg-frame: linear-gradient(145deg, #ecf9ffcc 0%, #c5dceb 31%, #a3c4dd 58%, #d5e8f4 100%);
+  --vg-bar: linear-gradient(#fbfdff, #e9f3fc 47%, #c3daed 50%, #e0edf7);
+  --vg-footer: linear-gradient(#f5f9fc, #dce7f0 47%, #b7cbdc 49%, #d5e1ec);
+  --vg-panel: linear-gradient(#fffffffc, #f3f8fdea);
+  --vg-user: linear-gradient(#f8fcff, #e4eff9 48%, #d4e5f4 50%, #edf5fc);
+  --vg-button: linear-gradient(#fff, #eff4f9 48%, #dce5ee 49%, #f0f4f8);
+  --vg-hot: linear-gradient(#fbffff, #def5fe 47%, #b3daf2 50%, #e4f7ff);
+  --vg-selected: linear-gradient(#f5fcff, #d5edf9 46%, #a9d3ef 49%, #def4ff);
+  --vg-pressed: linear-gradient(#a1c5e2, #bedcf2 52%, #d9edfb);
+  --vg-edge: #7693ad;
+  --vg-bright: #ffffffd9;
+  --vg-shadow: #1d3c592b;
+  --vg-focus-edge: #3d83b8;
+  --vg-send-color: #123a5a;
+}
+
+:root.dark[data-theme-id="vista-glass"] {
+  --vg-wall: radial-gradient(ellipse at 88% 77%, #1d5483, transparent 63%),
+    linear-gradient(128deg, #121c29 10%, #142b41 57%, #103355);
+  --vg-reflection: linear-gradient(145deg, transparent 57%, #6ebaff62 57.2%, #2875ac26 61%, transparent 72%),
+    linear-gradient(151deg, transparent 71%, #78b9f247 71.2%, #4593c426 78%, transparent 88%);
+  --vg-frame: linear-gradient(145deg, #55718bcf, #283a4e 27%, #182333 64%, #293d53);
+  --vg-bar: linear-gradient(#445971, #2b3d50 47%, #1a2636 50%, #28384c);
+  --vg-footer: linear-gradient(#3b4754, #24313f 47%, #131c28 49%, #1b2939);
+  --vg-panel: linear-gradient(#26394cf7, #182838f2);
+  --vg-user: linear-gradient(#364f68, #30465f 46%, #233b54 49%, #2a445f);
+  --vg-button: linear-gradient(#4b5d70, #3b4c5f 47%, #253547 50%, #36485c);
+  --vg-hot: linear-gradient(#45667d, #3b5b74 46%, #29475e 49%, #3e5e76);
+  --vg-selected: linear-gradient(#507590, #416685 44%, #2a4c69 48%, #3d6686);
+  --vg-pressed: linear-gradient(#213549, #2f4c64 53%, #3b5a73);
+  --vg-edge: #526f88;
+  --vg-bright: #c4e5ff63;
+  --vg-shadow: #050b13ae;
+  --vg-focus-edge: #74bde9;
+  --vg-send-color: #f1f9ff;
+}
+
+:root[data-theme-id="vista-glass"] {
+  font-family: "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
+  --font-sans: "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
+
+  & [data-workspace-area="conversation"] {
+    background: var(--vg-reflection), var(--vg-wall);
+  }
+
+  & [data-sidebar="sidebar"] {
+    background: var(--vg-frame);
+    box-shadow: inset -1px 0 var(--vg-edge), inset -2px 0 var(--vg-bright);
+  }
+
+  & :is([data-chat-header], [data-sidebar="header"]) {
+    background: var(--vg-bar);
+    box-shadow: inset 0 1px var(--vg-bright), 0 1px var(--vg-edge), 0 2px var(--vg-bright);
+  }
+
+  & [data-sidebar="footer"] {
+    background: var(--vg-footer);
+    box-shadow: inset 0 1px var(--vg-edge), inset 0 2px var(--vg-bright);
+  }
+
+  & [data-sidebar-row] { border-radius: 4px; }
+
+  & [data-sidebar-row]:hover,
+  & [data-sidebar-row]:is([aria-current="page"], [aria-selected="true"]) {
+    background: var(--vg-hot);
+    box-shadow: inset 0 0 0 1px var(--vg-edge), inset 0 0 0 2px var(--vg-bright);
+  }
+
+  & [data-sidebar-row][aria-current="page"] {
+    background: var(--vg-selected);
+    box-shadow: inset 0 0 0 1px var(--vg-focus-edge), inset 0 0 0 2px var(--vg-bright),
+      0 1px 3px var(--vg-shadow);
+  }
+
+  & [data-message-role="assistant"] > :first-child {
+    padding: 8px clamp(9px, 1.5vw, 16px);
+    border-radius: 4px;
+    background: var(--vg-panel);
+    box-shadow: inset 0 0 0 1px var(--vg-edge), inset 0 0 0 2px var(--vg-bright),
+      0 2px 5px var(--vg-shadow);
+  }
+
+  & [data-message-role="user"] .bg-message.text-message-foreground {
+    border-radius: 6px;
+    background: var(--vg-user);
+    box-shadow: inset 0 0 0 1px var(--vg-edge), inset 0 0 0 2px var(--vg-bright);
+  }
+
+  & [data-thread-details-card] {
+    border-radius: 5px;
+    background: var(--vg-panel);
+    box-shadow: inset 0 0 0 1px var(--vg-edge), inset 0 0 0 2px var(--vg-bright),
+      0 2px 6px var(--vg-shadow);
+  }
+
+  & [data-thread-terminal-drawer] {
+    border-color: var(--vg-edge);
+    box-shadow: 0 -1px var(--vg-bright), 0 -3px 9px var(--vg-shadow);
+  }
+
+  & [data-slot="composer-shell"] {
+    --glass-blur: 0px;
+    --chat-composer-outline: var(--vg-edge);
+  }
+
+  & [data-slot="composer-host"] {
+    border-radius: 7px;
+    background: var(--vg-panel);
+    box-shadow: inset 0 0 0 1px var(--vg-edge), inset 0 0 0 2px var(--vg-bright),
+      0 3px 10px var(--vg-shadow);
+  }
+
+  & [data-slot="composer-host"]:focus-within {
+    box-shadow: inset 0 0 0 1px var(--vg-focus-edge), inset 0 0 0 2px var(--vg-bright),
+      0 0 0 2px color-mix(in srgb, var(--vg-focus-edge), transparent 75%);
+  }
+
+  & :is([data-chat-header], [data-sidebar="header"], [data-sidebar="footer"], [data-slot="composer-host"])
+    :is(button[data-slot="button"], button[data-slot="sidebar-trigger"], button[aria-haspopup]:not(:has([data-thread-title-chevron]))):not(:disabled):not([aria-disabled="true"]),
+  & [data-slot="composer-host"] button.bg-message-action:enabled {
+    border-radius: 4px;
+    background: var(--vg-button);
+    box-shadow: inset 0 0 0 1px var(--vg-edge), inset 0 0 0 2px var(--vg-bright),
+      0 1px 2px var(--vg-shadow);
+  }
+
+  & [data-slot="composer-host"] button.bg-message-action:enabled {
+    background: var(--vg-selected);
+    color: var(--vg-send-color);
+  }
+
+  & :is([data-chat-header], [data-sidebar="header"], [data-sidebar="footer"], [data-slot="composer-host"])
+    :is(button[data-slot="button"], button[data-slot="sidebar-trigger"], button[aria-haspopup]:not(:has([data-thread-title-chevron])), button.bg-message-action):is(:hover, [aria-pressed="true"]):not(:disabled):not([aria-disabled="true"]) {
+    background: var(--vg-hot);
+  }
+
+  & :is([data-chat-header], [data-sidebar="header"], [data-sidebar="footer"], [data-slot="composer-host"])
+    :is(button[data-slot="button"], button[data-slot="sidebar-trigger"], button[aria-haspopup]:not(:has([data-thread-title-chevron])), button.bg-message-action):active:enabled {
+    background: var(--vg-pressed);
+    box-shadow: inset 0 0 0 1px var(--vg-focus-edge), inset 0 2px 3px var(--vg-shadow);
+  }
+
+  & :is([data-slot="menu-popup"], [data-slot="popover-popup"], [data-slot="select-popup"],
+      [data-slot="dialog-popup"], [data-slot="alert-dialog-popup"], [data-slot="tooltip-popup"]) {
+    background-image: linear-gradient(var(--vg-bright), transparent 26px);
+    box-shadow: inset 0 0 0 1px var(--vg-edge), inset 0 0 0 2px var(--vg-bright),
+      0 5px 15px var(--vg-shadow);
+  }
+
+  & :is(button, [role="button"], [role="menuitem"], input, textarea):focus-visible {
+    outline: 2px solid var(--app-theme-focus);
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-id="vista-glass"] :is([data-chat-header], [data-slot="composer-host"]) button {
+    transition: none;
+    scale: none;
+  }
+}
